@@ -1,0 +1,38 @@
+{
+  "name": "poe-balance-status-bar",
+  "displayName": "Poe Balance Status Bar",
+  "description": "Displays remaining Poe API balance in the Status Bar",
+  "version": "0.1.0",
+  "publisher": "antigravity",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Poe Balance",
+      "properties": {
+        "poeBalance.updateInterval": {
+          "type": "integer",
+          "default": 60,
+          "description": "Update interval in seconds (default is 1 minute)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "eslint": "^8.41.0"
+  }
+}
